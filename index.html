@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan Duana & Agusthino</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:#f8f6f2;
+      color:#333;
+      text-align:center;
+    }
+
+    
+
+    
+    .hero{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url('foto 1.jpg') center/cover no-repeat;
+      padding:20px;
+      color:#fff;
+      
+    }
+    .hero h1{
+      font-size:42px;
+      margin:15px 0;
+    }
+    .hero p{
+      font-size:18px;
+    }
+    .section{
+      padding:60px 20px;
+    }
+    .card{
+      background:#fff;
+      max-width:600px;
+      margin:30px auto;
+      padding:45px 35px;
+      border-radius:24px;
+      box-shadow:0 15px 30px rgba(0,0,0,.1);
+      position:relative;
+    }
+
+    /* AKSESORIS ORNAMEN FLORAL CORNER BESAR */
+    .card::before{
+      content:'';
+      position:absolute;
+      top:-12px;
+      left:-12px;
+      width:70px;
+      height:70px;
+      background:radial-gradient(circle at top left,#c9a44c 0%,transparent 70%);
+      border-top-left-radius:24px;
+      opacity:0.8;
+    }
+
+    .card::after{
+      content:'';
+      position:absolute;
+      bottom:-12px;
+      right:-12px;
+      width:70px;
+      height:70px;
+      background:radial-gradient(circle at bottom right,#c9a44c 0%,transparent 70%);
+      border-bottom-right-radius:24px;
+      opacity:0.8;
+    }
+    }
+    h2{
+      margin-bottom:10px;
+    }
+    .button{
+      display:inline-block;
+      padding:14px 30px;
+      background:#c9a44c;
+      color:#fff;
+      text-decoration:none;
+      border-radius:30px;
+      margin-top:20px;
+      font-weight:500;
+    }
+    .slideshow{position:relative;overflow:hidden;}
+    .slide{position:absolute;top:0;left:0;width:100%;opacity:0;transition:opacity 1s ease, transform 1s ease;transform:translateX(40px);border-radius:16px;}
+    .slide.active{opacity:1;transform:translateX(0);position:relative;}
+    footer{
+      padding:40px 20px;
+      font-size:14px;
+      color:#777;
+    }
+  </style>
+</head>
+<body>
+
+<!-- COVER OPEN INVITATION -->
+<div id="cover" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#c9a44c,#f4e7c2);z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+  <p style="font-size:18px;">Undangan Pernikahan</p>
+  <h1 style="font-size:34px;margin:15px 0;">Duana Sihombing<br>&<br>Agusthino Fernandez Dasilva</h1>
+  <p style="margin-bottom:25px;">22 Desember 2025</p>
+  <button onclick="openInvitation()" style="padding:14px 34px;border:none;border-radius:30px;background:#fff;color:#c9a44c;font-size:16px;cursor:pointer;">💌 Buka Undangan</button>
+</div>
+
+  <!-- MUSIK LATAR -->
+  <audio id="bgMusic" loop>
+    <source src="Ronan Keating - This I Promise You.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Play / Pause Musik -->
+  <button id="musicBtn" onclick="toggleMusic()" style="position:fixed;bottom:20px;right:20px;border:none;border-radius:50%;width:55px;height:55px;background:#c9a44c;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2);">▶</button>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+
+    // autoplay setelah klik pertama
+    document.addEventListener('click', function () {
+      music.play();
+      btn.innerHTML = '❚❚';
+    }, { once: true });
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        btn.innerHTML = '❚❚';
+      } else {
+        music.pause();
+        btn.innerHTML = '▶';
+      }
+    }
+  </script>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p style="font-size:18px;letter-spacing:1px;margin-bottom:10px;">Menuju Hari Bahagia</p>
+    
+    <p>The Wedding Of</p>
+    <h1>Duana Sihombing<br>&<br>Agusthino Fernandez Dasilva</h1>
+    
+    <p>22 Desember 2025</p>
+  </div>
+
+  <!-- PEMBERKATAN -->
+  <div class="section">
+    <div class="card">
+      <h2>Pemberkatan Pernikahan</h2>
+      <p><strong>Hari / Tanggal:</strong><br>Senin, 22 Desember 2025</p>
+      <p><strong>Tempat:</strong><br>Gereja Sta. Maria Asumpta Babarsari</p>
+      <a class="button" href="https://maps.google.com" target="_blank">📍 Lihat Lokasi</a>
+    </div>
+
+    <!-- RESEPSI -->
+    <div class="card">
+      <h2>Resepsi</h2>
+      <p><strong>Hari / Tanggal:</strong><br>Jumat, 12 Desember 2025</p>
+      <p><strong>Waktu:</strong><br>19:00 WIB – Selesai</p>
+      <p><strong>Tempat:</strong><br>Kafe Atap Langit</p>
+      <a class="button" href="https://share.google/qBVer6ts8TnIMRxOA" target="_blank">📍 Google Maps</a>
+    </div>
+
+    <!-- GALERI -->
+    <div class="card">
+      <h2>Galeri Foto</h2>
+      <div class="slideshow">
+        <img src="foto 1.jpg" class="slide active" />
+        <img src="foto 2.jpg" class="slide" />
+        <img src="foto 3.jpg" class="slide" />
+      </div>
+      <p style="font-size:13px; color:#888; margin-top:10px;">*Ganti nama file foto sesuai foto Anda</p>
+    </div>
+
+    <!-- RSVP -->
+    <div class="card">
+      <h2>Konfirmasi Kehadiran</h2>
+      <p>Kami sangat menantikan kehadiran Bapak/Ibu/Saudara/i</p>
+      <a class="button" href="https://wa.me/6289677158584" target="_blank">📩 RSVP via WhatsApp</a>
+    </div>
+
+    <!-- BUKU TAMU -->
+    <div class="card">
+      <h2>Buku Tamu & Ucapan</h2>
+      <form id="guestForm">
+        <input type="text" id="guestName" placeholder="Nama" required style="width:90%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #ccc;" />
+        <textarea id="guestMessage" placeholder="Ucapan & Doa" required style="width:90%;padding:12px;height:80px;margin:8px 0;border-radius:12px;border:1px solid #ccc;"></textarea>
+        <button type="submit" class="button">Kirim Ucapan</button>
+      </form>
+      <div id="guestList" style="margin-top:25px;text-align:left;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Merupakan suatu kehormatan dan kebahagiaan bagi kami<br>
+    atas doa dan restu Bapak/Ibu/Saudara/i 🤍
+  </footer>
+
+<script>
+  // PARALLAX RELATIVE SCROLL EFFECT
+  
+    const scrollY = window.scrollY;
+    hero.style.backgroundPosition = `center ${scrollY * 0.4}px`;
+  });
+</script>
+
+<script>
+  // COUNTDOWN HARI H (berdasarkan WAKTU ONLINE)
+  const weddingDate = new Date('2025-12-22T00:00:00+07:00').getTime();
+  const countdownEl = document.getElementById('countdown');
+
+  async function getOnlineTime(){
+    try{
+      const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Jakarta');
+      const data = await res.json();
+      return new Date(data.datetime).getTime();
+    }catch(e){
+      return new Date().getTime(); // fallback jika offline
+    }
+  }
+
+  async function updateCountdown(){
+    const now = await getOnlineTime();
+    const distance = weddingDate - now;
+
+    if(distance <= 0){
+      countdownEl.innerHTML = '<strong>Hari Bahagia Telah Tiba 💍</strong>';
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownEl.innerHTML = `
+      <div style="background:#fff;padding:12px 18px;border-radius:14px;min-width:70px;">
+        <strong>${days}</strong><br><span style="font-size:12px;">Hari</span>
+      </div>
+      <div style="background:#fff;padding:12px 18px;border-radius:14px;min-width:70px;">
+        <strong>${hours}</strong><br><span style="font-size:12px;">Jam</span>
+      </div>
+      <div style="background:#fff;padding:12px 18px;border-radius:14px;min-width:70px;">
+        <strong>${minutes}</strong><br><span style="font-size:12px;">Menit</span>
+      </div>
+      <div style="background:#fff;padding:12px 18px;border-radius:14px;min-width:70px;">
+        <strong>${seconds}</strong><br><span style="font-size:12px;">Detik</span>
+      </div>`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+<script>
+  function openInvitation(){
+    const cover = document.getElementById('cover');
+    cover.style.transition = 'opacity 1s ease';
+    cover.style.opacity = '0';
+    setTimeout(()=>{ cover.style.display='none'; },1000);
+  }
+</script>
+
+<script>
+  const form = document.getElementById('guestForm');
+  const list = document.getElementById('guestList');
+
+  let messages = JSON.parse(localStorage.getItem('guestMessages')) || [];
+
+  function renderMessages(){
+    list.innerHTML = '';
+    messages.forEach(msg => {
+      list.innerHTML += `
+        <div style="background:#f8f6f2;padding:12px;border-radius:12px;margin-bottom:10px;">
+          <strong>${msg.name}</strong><br>
+          <span style="font-size:14px;">${msg.text}</span>
+        </div>`;
+    });
+  }
+
+  renderMessages();
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('guestName').value;
+    const text = document.getElementById('guestMessage').value;
+    messages.unshift({name, text});
+    localStorage.setItem('guestMessages', JSON.stringify(messages));
+    form.reset();
+    renderMessages();
+  });
+</script>
+
+<script>
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.slide');
+  function showSlides(){
+    slides.forEach(slide => slide.classList.remove('active'));
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add('active');
+  }
+  setInterval(showSlides, 3000);
+</script>
+
+</body>
+</html>
